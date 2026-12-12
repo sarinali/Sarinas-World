@@ -2,6 +2,9 @@ import Link from "next/link";
 import { blogs } from "@/data/blogs";
 
 export function BlogCover({ post, variant = "watercolor" }: { post: (typeof blogs)[number]; variant?: "mesh" | "watercolor" }) {
+  if (post.slug === "imitation-learning-for-manufacturing-robotics") {
+    return <div className="blog-cover robotics-cover"><img src="/blog-media/robotics/cover-wide.jpg" alt="Robot arms at a simulated manufacturing chamber"/><div className="robotics-cover-shade"/><div className="robotics-cover-title"><span>Imitation Learning</span><span>for Manufacturing Robotics</span></div></div>;
+  }
   if (post.slug === "professional-life-2023-2025") {
     return <div className="blog-cover work-cover" aria-label="Work, with four photos from my internships">
       <img className="work-photo work-photo-mozilla" src="/covers/work/mozilla.png" alt="Mozilla interns" />
@@ -22,7 +25,7 @@ export default function TechnicalBlogs() {
   return <>{sections.map(section => <section key={section.id} className="technical-blogs" aria-labelledby={section.id}>
     <h2 id={section.id} className="text-xl mb-6" style={{fontFamily: "var(--font-playfair)"}}>{section.title}</h2>
     <div className="blog-grid">{section.posts.map((post, i) => <Link href={`/blog/${post.slug}`} key={post.slug} className={`blog-card ${section.id === "technical-blogs-heading" && i === 0 ? "blog-featured" : ""}`}>
-      <BlogCover post={post} /><div className="blog-card-copy"><p className="blog-meta">{post.date} · {post.category}</p><h3>{post.title}</h3></div>
+      <BlogCover post={post} /><div className="blog-card-copy"><p className="blog-meta">{post.date} · {post.category}{"wip" in post && post.wip ? " · Work in Progress" : ""}</p><h3>{post.title}</h3></div>
     </Link>)}</div>
   </section>)}</>;
 }
