@@ -22,44 +22,36 @@
   position:sticky;
   top:0;
   z-index:51; /* Keep the cursor dog behind the contents bar. */
-  width:min(1040px,calc(100vw - 32px));
-  margin:0 0 2rem 50%;
-  transform:translateX(-50%);
+  width:100%;
+  margin:0 0 2rem;
   padding:8px 0;
   background:white;
-  box-shadow:0 0 0 100vw white;
-  clip-path:inset(0 -100vw);
   font-size:14px;
   line-height:1.4;
   color:#596368;
 }
 .robot-contents-inner {
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
+  gap:0 8px;
   background:#fcfcfb;
   border:1px solid #dfe5e3;
   border-radius:12px;
-  padding:0 22px;
-  min-height:60px;
+  padding:0 12px;
+  min-height:54px;
+  font-size:12px;
 }
-.robot-contents span {flex:none;font-size:12px}
-.robot-contents-inner>div {display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
 .robot-contents a {white-space:nowrap;padding:14px 0;text-align:center;transition:color .2s}
 .robot-contents a:hover,.robot-contents a[aria-current] {color:#125c51;text-decoration:underline;text-underline-offset:6px}
 .robot-contents + .imported-article [id] {scroll-margin-top:96px}
 .robot-contents + .imported-article li { margin:.45rem 0; padding-left:.25rem; }
 .robot-contents + .imported-article #introduction { font-size:1.25rem; color:#16242c; line-height:1.5; }
-@media(max-width:940px){
-  .robot-contents span {display:none}
-  .robot-contents-inner {padding:0 16px}
-  .robot-contents-inner>div {width:100%;justify-content:space-between;gap:6px;font-size:13px}
-}
 @media(max-width:710px){
-  .robot-contents-inner {padding:4px 8px}
-  .robot-contents-inner>div {display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:clamp(11px,3.15vw,13px)}
+  .robot-contents-inner {padding:4px 8px;justify-content:center;column-gap:16px}
   .robot-contents a {padding:9px 0;white-space:normal;line-height:1.35}
-  .robot-contents + .imported-article [id] {scroll-margin-top:114px}
+  .robot-contents + .imported-article [id] {scroll-margin-top:150px}
 }
 
 .imported-article .robot-symbols {
@@ -90,12 +82,7 @@
   white-space:nowrap;
 }
 .robot-results .chosen {background:#eaf5ef;color:#19594e;font-weight:600}
-.robot-contents-inner>div {gap:clamp(12px,2.2vw,30px)}
-@media(max-width:800px) {
-  .robot-contents-inner>div {gap:5px;font-size:12px}
-}
 @media(max-width:710px) {
-  .robot-contents-inner>div {grid-template-columns:repeat(4,1fr);gap:0;font-size:clamp(11px,3.15vw,13px)}
   .imported-article .robot-results :is(td,th) {padding:.4rem .2rem;font-size:.82rem}
 }
 @media(max-width:480px) {

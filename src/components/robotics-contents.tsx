@@ -51,10 +51,9 @@ export default function RoboticsContents() {
 
   return <nav ref={nav} className="robot-contents" aria-label="Article contents">
     <div className="robot-contents-inner">
-    <span>ECM 2027<br/>Contents</span>
-    <div>{sections.map(([id, label], i) =>
-      <a key={id} href={`#${id}`} onClick={event => goToSection(event,id)} aria-current={current === i ? "location" : undefined}>{label}</a>
-    )}</div>
+      {sections.map(([id, label], i) =>
+        <a key={id} href={`#${id}`} onClick={event => goToSection(event,id)} aria-current={current === i ? "location" : undefined}>{label}</a>
+      )}
     </div>
   </nav>;
 }
