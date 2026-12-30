@@ -1,0 +1,11 @@
+.study svg {display:block;width:100%;height:auto}
+.controls {display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.study .controls label {font: 16px/1.4 Georgia,serif; color:#354450;margin:0;}
+.controls output {float:right; font-variant-numeric:tabular-nums; color:#136e68}
+.study .controls input {display:block;width:100%;height:26px;appearance:none;background:transparent;cursor:pointer;margin:3px 0}
+.controls input::-webkit-slider-runnable-track {height:2px;background:#8fa8a5}
+.controls input::-moz-range-track {height:2px;background:#8fa8a5}
+.controls input::-webkit-slider-thumb {appearance:none;width:14px;height:14px;border:1px solid #194a4a;background:#36827b;transform:rotate(45deg);margin-top:-6px}
+.controls input::-moz-range-thumb {border-radius:0;width:14px;height:14px;border:1px solid #194a4a;background:#36827b;transform:rotate(45deg)}
+.note {margin-top:10px;font:italic 15px/1.5 Georgia,serif;color:#57625e;text-align:center}
+@media(max-width:460px){.controls{grid-template-columns:1fr;gap:8px}}
