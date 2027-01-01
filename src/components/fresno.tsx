@@ -111,6 +111,15 @@ export default function Fresno() {
     const main = sprite.closest("main")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const shadow = sprite.previousElementSibling as HTMLElement;
+    const touchOnly = matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const heading = main.querySelector("h1")!;
+    if (touchOnly) {
+      // Let the browser move the chili with the page during a swipe.
+      for (const element of [sprite, shadow, tag])
+        element.style.position = "absolute";
+      sprite.style.touchAction = "manipulation";
+      sprite.style.cursor = "pointer";
+    }
     let surfaces: Surface[] = [];
     let perch: Surface | undefined;
     let bounds = main.getBoundingClientRect();
@@ -164,7 +173,7 @@ export default function Fresno() {
       void clip.play().catch(() => {});
     };
     function down(e: PointerEvent) {
-      if (drag || e.button !== 0 || !e.isPrimary) return;
+      if (touchOnly || drag || e.button !== 0 || !e.isPrimary) return;
       sprite.setPointerCapture(e.pointerId);
       drag = {
         id: e.pointerId,
@@ -181,6 +190,7 @@ export default function Fresno() {
       stroke = undefined;
     }
     function move(e: PointerEvent) {
+      if (touchOnly) return;
       const now = performance.now();
       const { clientX: px, clientY: py } = e;
       if (!drag) {
@@ -259,11 +269,15 @@ export default function Fresno() {
       if (dirty) {
         const old = bounds;
         bounds = main.getBoundingClientRect();
-        surfaces = measure(main);
+        surfaces = measure(touchOnly ? heading : main);
         // Keep the feet on the name when a font loads or the heading wraps.
-        if (perch) {
+        if (touchOnly || perch) {
           perch = surfaces.find((s) => s.heading);
-          if (perch) y = perch.top;
+          if (perch) {
+            if (!y) x = perch.left + size / 2;
+            y = perch.top;
+            grounded = true;
+          }
         }
         if (!y) {
           const start = surfaces.find(
@@ -285,6 +299,11 @@ export default function Fresno() {
       if (held) perch = undefined;
       const bottom = document.documentElement.scrollHeight - 10;
       y = Math.min(y, bottom);
+      const offset = touchOnly ? 0 : scrollY;
+      if (touchOnly && y < scrollY) {
+        cancelAnimationFrame(request);
+        return;
+      }
       if (!drag && (y < scrollY || y > scrollY + innerHeight + height)) {
         sprite.style.visibility =
           shadow.style.visibility =
@@ -296,9 +315,9 @@ export default function Fresno() {
       if (!tag.hidden) {
         tag.style.left = Math.max(65, Math.min(innerWidth - 65, x)) + "px";
         tag.style.top =
-          (y - scrollY < height + 30
-            ? y - scrollY + 5
-            : y - scrollY - height - 28) + "px";
+          (y - offset < height + 30
+            ? y - offset + 5
+            : y - offset - height - 28) + "px";
       }
       const dx = pointer ? pointer.x - x : Infinity;
       const dy = pointer ? pointer.y - (y - scrollY - height / 2) : Infinity;
@@ -376,7 +395,7 @@ export default function Fresno() {
         compression += spring * h;
       }
       const sy = 1 - Math.max(-0.085, Math.min(0.15, compression));
-      sprite.style.transform = `translate3d(${x - size / 2}px,${y - scrollY - height}px,0)`;
+      sprite.style.transform = `translate3d(${x - size / 2}px,${y - offset - height}px,0)`;
       if (model) {
         const nearby = Math.hypot(dx, dy) < 155;
         const look = held
@@ -427,7 +446,7 @@ export default function Fresno() {
       const gap = Math.max(0, target - y);
       shadow.style.visibility = gap > 250 ? "hidden" : "visible";
       shadow.style.opacity = String(0.27 / (1 + gap / 50));
-      shadow.style.transform = `translate3d(${x - 32}px,${target - scrollY - 4}px,0) scale(${1 + gap / 350})`;
+      shadow.style.transform = `translate3d(${x - 32}px,${target - offset - 4}px,0) scale(${1 + gap / 350})`;
     }
     const resize = new ResizeObserver(invalidate);
     resize.observe(main);
@@ -450,13 +469,28 @@ export default function Fresno() {
       }
     }
     function activate(e: MouseEvent) {
-      if (e.detail === 0) react();
+      if (touchOnly || e.detail === 0) react();
+    }
+    let scrollTimer = 0;
+    if (touchOnly) {
+      window.addEventListener(
+        "scroll",
+        () => {
+          cancelAnimationFrame(request);
+          clearTimeout(scrollTimer);
+          scrollTimer = window.setTimeout(() => {
+            if (!reduced.matches) request = requestAnimationFrame(tick);
+          }, 150);
+        },
+        { passive: true, signal },
+      );
     }
     sprite.addEventListener("click", activate);
     reduced.addEventListener("change", motion);
     motion();
     return () => {
       cancelAnimationFrame(request);
+      clearTimeout(scrollTimer);
       controller.abort();
       model?.dispose();
       resize.disconnect();
