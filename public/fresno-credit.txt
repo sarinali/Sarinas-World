@@ -1,0 +1,5 @@
+Fresno chili model, motion and fallback walk cycle adapted from Felt Friends.
+Adapted from “Red Fresno Pepper 3D Scan” by Arkify 3D (Arkify).
+https://sketchfab.com/3d-models/red-fresno-pepper-3d-scan-a19916a62ebb40d08d2f2c7cb279de1b
+Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes include felt fibers, a face, limbs and animation.

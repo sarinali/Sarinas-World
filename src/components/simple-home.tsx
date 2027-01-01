@@ -10,6 +10,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import TechnicalBlogs from "@/components/technical-blogs";
+import Fresno from "./fresno";
 
 
 export default function SimpleHome() {
@@ -17,7 +18,8 @@ export default function SimpleHome() {
   const past = companiies.slice(1);
 
   return (
-    <main className="max-w-[600px] mx-auto px-8 py-8">
+    <main className="max-w-[600px] mx-auto px-8 pt-14 pb-8">
+      <Fresno />
 
       {/* Header */}
       <div className="flex justify-between items-start mb-6">
