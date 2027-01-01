@@ -51,7 +51,41 @@ export default function SimpleHome() {
       {/* Bio */}
       <p className="text-gray-600 leading-relaxed mb-5 max-w-sm">
         Hi! I&apos;m Sarina, an engineer at the intersection of research,
-        engineering, and startups. Studying at UofT, previously on exchange at HKU.
+        engineering, and startups. Studying at{" "}
+        <a
+          href="https://www.utoronto.ca/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="University of Toronto (UofT)"
+          className="-mx-1 whitespace-nowrap rounded px-1 py-0.5 text-[#1e3765] underline decoration-current/50 underline-offset-2 transition-colors hover:bg-[#e5ecf8] hover:decoration-current focus-visible:bg-[#e5ecf8]"
+        >
+          <Image
+            src="/brands/uoft.svg"
+            alt=""
+            width={9}
+            height={18}
+            unoptimized
+            className="mr-1 inline-block h-[18px] w-auto align-[-0.2em]"
+          />
+          UofT
+        </a>, previously on exchange at{" "}
+        <a
+          href="https://www.hku.hk/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="The University of Hong Kong (HKU)"
+          className="-mx-1 whitespace-nowrap rounded px-1 py-0.5 text-[#024638] underline decoration-current/50 underline-offset-2 transition-colors hover:bg-[#dff3eb] hover:decoration-current focus-visible:bg-[#dff3eb]"
+        >
+          <Image
+            src="/brands/hku.svg"
+            alt=""
+            width={16}
+            height={18}
+            unoptimized
+            className="mr-1 inline-block h-[18px] w-auto align-[-0.2em]"
+          />
+          HKU
+        </a>.
       </p>
 
       {/* Currently */}
